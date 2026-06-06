@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+
+# Model weights (downloaded during Cog build, not committed)
+train_log/
+
+# Video/audio outputs
+*.mp4
+*.avi
+*.mkv
+vid_out/
+
+# Temp
+temp/
+*.tmp
+
+# Cog
+.cog/
