@@ -2,7 +2,7 @@ import os
 import subprocess
 import tempfile
 from pathlib import Path
-from cog import BasePredictor, Input, Path as CogPath
+from cog import BasePredictor, Input, Path
 
 
 MODEL_DIR = "train_log"
@@ -19,12 +19,12 @@ class Predictor(BasePredictor):
 
     def predict(
         self,
-        video: CogPath = Input(description="Input video file (MP4, MOV, AVI, etc.)"),
+        video: Path = Input(description="Input video file (MP4, MOV, AVI, etc.)"),
         factor: float = Input(
             default=2.0,
             description="Frame rate multiplication factor. 2 = double FPS, 4 = quadruple FPS.",
         ),
-    ) -> CogPath:
+    ) -> Path:
         """Run frame interpolation on the input video."""
         input_path = str(video)
         output_dir = tempfile.mkdtemp()
@@ -59,4 +59,4 @@ class Predictor(BasePredictor):
             else:
                 raise RuntimeError(f"Output video not found at {output_path}")
 
-        return CogPath(output_path)
+        return Path(output_path)
